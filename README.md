@@ -1,53 +1,67 @@
-# Final Project
+# 느낌한조각 (OnePieceADay)
 
-## 📦 프로젝트 개요
+**하루의 감정과 일기, 할 일을 한곳에 기록하고, 쌓인 기록을 달력과 감정 통계로 다시 보여 주는 감정 기록 웹앱**
 
-- 작성예정.
+- **기간** · 2025.04.28 ~ 05.04 (1주, 5명)
+- **내 역할** · Frontend — 개발 환경 세팅, 다이어리 페이지
+- **배포** · https://one-piece-a-day.vercel.app (화면만 볼 수 있다. 데이터는 로컬 json-server로 동작한다)
 
-## ⚙️ 개발 환경
-
-- **React**: 19.0.0 (`react`, `react-dom`)
-- **Vite**: 6.3.1 + `@vitejs/plugin-react` 4.3.4
-- **ESLint**: 9.22.0
-
-## 📋 주요 라이브러리
-
-| 범주           | 라이브러리                                | 버전          |
-| -------------- | ----------------------------------------- | ------------- |
-| 빌드 툴        | Vite, @vitejs/plugin-react                | 6.3.1, 4.3.4  |
-| 프레임워크     | React, React DOM                          | 19.0.0        |
-| 라우팅         | React Router DOM                          | 7.5.3         |
-| 상태 관리      | Zustand                                   | 5.0.3         |
-| 서버 상태 관리 | @tanstack/react-query, devtools           | 5.74.9        |
-| 캘린더         | @fullcalendar/react, daygrid, timegrid 등 | 6.1.17        |
-| 날짜 선택 UI   | react-calendar                            | 5.1.0         |
-| 데이터 시각화  | chart.js, react-chartjs-2                 | 4.4.9, 5.3.0  |
-| UI 프레임워크  | Bootstrap, React Bootstrap                | 5.3.5, 2.10.9 |
-| 애니메이션     | motion                                    | 12.9.2        |
-
-## 📁 디렉터리 구조
-
-```
-
-├─ public/                # 정적 파일 (favicon 등)
-├─ src/
-│  ├─ assets              # 이미지, 폰트 등 리소스
-│  ├─ components/common   # 공통 컴포넌트
-│  ├─ hooks               # 커스텀 훅
-│  ├─ layout              # 레이아웃 컴포넌트
-│  ├─ pages               # 라우팅 페이지 컴포넌트
-│  ├─ stores              # 전역 상태 관리
-│  ├─ styles              # 테마와 레이아웃 스타일
-│  ├─ utils               # 유틸 함수
-│  ├─ App.jsx             # 라우터 설정
-│  ├─ main.jsx            # 진입점 (ReactDOM, CSS import 등)
-│  └─ index.css           # 전역 스타일 시트
-├─ .eslintrc.js           # ESLint 설정
-├─ vite.config.js         # Vite 설정
-├─ package.json
-└─ README.md
-```
+<p align="center"><img src="docs/images/cover.png" alt="느낌한조각 첫 화면 — 하루의 느낌, 하루의 조각" width="760"></p>
 
 ---
 
-_이 README는 팀원 모두가 개발 환경과 주요 라이브러리를 빠르게 이해하는 데 도움을 주기 위해 작성되었습니다._
+## 1. 한눈에 보기
+
+**하루 한 번 감정을 고르고 일기와 할 일을 남기면, 그 기록을 달력, 일기 카드, 감정 통계로 다시 볼 수 있다.**
+
+| 화면 | 하는 일 |
+|---|---|
+| 메인 | 달력에서 날짜별 감정, 일기, 할 일을 보고 기록한다 |
+| 다이어리 | 일기를 카드로 모아 보고, 감정과 날짜순으로 걸러 보고, 고친다 |
+| 내 정보 | 기간별 감정 통계와 할 일 달성률을 차트로 보고, 오늘 감정에 맞는 글귀와 음악을 받는다 |
+
+---
+
+## 2. 내가 맡은 일
+
+**팀이 같이 쓸 개발 환경을 세우고, 다이어리 페이지를 처음부터 끝까지 만들었다.**
+
+> 다이어리 페이지 코드는 406줄 중 403줄이 내 코드다. 커밋은 39개로 팀 공동 1위다.
+
+- **개발 환경** · Create React App으로 시작한 프로젝트를 Vite로 옮겼다. 라우팅을 `createBrowserRouter`로 정리했다. 전역 스타일은 CSS Modules 구조로 바꾸고 Prettier 설정을 맞춰, 5명이 같은 규칙으로 코드를 쓰게 했다.
+- **다이어리 페이지** · 일기 카드 목록, 감정 필터와 정렬, 작성 폼, 상세 보기와 수정, 배너 슬라이드 애니메이션을 만들었다.
+- **데이터 흐름** · 목록에서 고른 일기를 폼과 상세 화면으로 넘기고, 고친 내용을 서버(json-server)에 저장했다. 감정 이미지는 공통 컴포넌트로 분리해 다른 화면에서도 쓰게 했다.
+- **마무리** · 팀 피드백을 받아 화면 스타일을 다듬었다.
+
+---
+
+## 3. 기술 스택
+
+| 영역 | 기술 |
+|---|---|
+| 프레임워크 | React 19 · Vite · React Router 7 |
+| 상태 · 데이터 | Zustand · TanStack Query · axios · json-server |
+| UI | CSS Modules · React Bootstrap · motion · FullCalendar · Chart.js |
+| 배포 | Vercel |
+
+---
+
+## 4. 팀
+
+| 이름 | 주로 맡은 화면 (코드 기준) |
+|---|---|
+| 최주연 | 개발 환경, 다이어리 |
+| 안연섭 | 내 정보(감정 통계 · 할 일 달성률 · 추천 음악), 레이아웃 |
+| 유용민 | 로그인, 메인 달력, API 모듈 |
+| 정이레 | 메인 달력 · 일기 · 할 일 |
+| 정다원 | 메인 달력 |
+
+---
+
+## 5. 실행하기
+
+```bash
+npm install
+npx json-server db.json --port 3000   # 감정 · 일기 · 할 일 더미 데이터
+npm run dev                           # http://localhost:5173
+```
